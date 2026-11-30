@@ -44,6 +44,8 @@ export default defineNuxtConfig({
     strategy: 'prefix_except_default'
   },
   runtimeConfig: {
+    // Krypterar kontosessionens cookie. Sätts med miljövariabeln NUXT_SESSION_PASSWORD (minst 32 tecken).
+    sessionPassword: '',
     public: {
       shopifyStoreDomain: rawShopDomain,
       shopifyStorefrontPublicToken: storefrontPublicToken,
@@ -103,6 +105,13 @@ export default defineNuxtConfig({
     // English is off for now (see i18n.locales) — send old /en links to the Swedish page
     '/en': { redirect: { to: '/', statusCode: 302 } },
     '/en/**': { redirect: { to: '/**', statusCode: 302 } },
+    // Konto och inloggning är personliga: får aldrig cachas av Netlifys CDN eller webbläsaren.
+    '/logga-in': { headers: { 'cache-control': 'no-store, max-age=0' } },
+    '/konto': { headers: { 'cache-control': 'no-store, max-age=0' } },
+    '/konto/**': { headers: { 'cache-control': 'no-store, max-age=0' } },
+    '/xp/**': { headers: { 'cache-control': 'no-store, max-age=0' } },
+    '/api/auth/**': { headers: { 'cache-control': 'no-store, max-age=0' } },
+    '/api/konto/**': { headers: { 'cache-control': 'no-store, max-age=0' } },
     '/riftbound-unleashed-prerelease': {
       headers: {
         'cache-control': 'no-store, max-age=0'

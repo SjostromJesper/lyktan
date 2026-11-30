@@ -7,6 +7,10 @@ const localePath = useLocalePath()
 const router = useRouter()
 const { openStatus } = useStoreHours()
 
+// Inloggningsstatus hämtas i webbläsaren (sidorna cachas på CDN och får inte innehålla personlig data).
+const { account, loggedIn, loaded: accountLoaded, refresh: refreshAccount } = useAccount()
+onMounted(() => { if (!accountLoaded.value) refreshAccount() })
+
 const shippingBannerDismissed = useState('shipping-banner-dismissed', () => false)
 
 const { data: collectionsData } = await useAsyncData('butik-collections', () =>
@@ -144,7 +148,16 @@ watch(() => route.fullPath, () => {
         </NuxtLink>
 
         <div class="col-start-3 flex items-center justify-self-end gap-1">
-          <NuxtLink :to="localePath('/kontakt')" :aria-label="t('nav.myAccount')" class="inline-grid h-10 w-10 place-items-center rounded-full text-lyktan-ink transition hover:bg-lyktan-well">
+          <NuxtLink
+            v-if="loggedIn"
+            to="/konto"
+            :aria-label="t('nav.myAccount')"
+            class="inline-flex h-10 items-center gap-2 rounded-full pl-1.5 pr-1.5 text-lyktan-ink transition hover:bg-lyktan-well sm:pr-3"
+          >
+            <span class="grid h-7 w-7 place-items-center rounded-full bg-lyktan-brand text-[0.8rem] font-extrabold uppercase leading-none text-navy">{{ account?.firstName?.charAt(0) || '·' }}</span>
+            <span class="hidden max-w-[7rem] truncate text-sm font-semibold sm:inline">{{ account?.firstName }}</span>
+          </NuxtLink>
+          <NuxtLink v-else to="/logga-in" :aria-label="t('nav.myAccount')" class="inline-grid h-10 w-10 place-items-center rounded-full text-lyktan-ink transition hover:bg-lyktan-well">
             <svg viewBox="0 0 24 24" aria-hidden="true" class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="1.6">
               <circle cx="12" cy="8" r="3.2" />
               <path d="M5 20c1.6-3.4 4.3-5 7-5s5.4 1.6 7 5" stroke-linecap="round" />

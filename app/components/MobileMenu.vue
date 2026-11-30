@@ -6,6 +6,7 @@ const emit = defineEmits<{ close: [] }>()
 
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
+const { loggedIn } = useAccount()
 
 const { data: collectionsData } = await useAsyncData('butik-collections', () =>
   $fetch<{ collections: Collection[] }>('/api/shopify/collections', { query: { lang: locale.value } })
@@ -152,7 +153,7 @@ onBeforeUnmount(() => {
             <NuxtLink :to="localePath('/kontakt')" class="flex min-h-14 items-center border-b border-lyktan-line text-[0.95rem] font-medium text-lyktan-ink" @click="emit('close')">
               {{ t('nav.findUs') }}
             </NuxtLink>
-            <NuxtLink :to="localePath('/kontakt')" class="flex min-h-12 items-center gap-2 text-[0.85rem] font-medium text-lyktan-mute" @click="emit('close')">
+            <NuxtLink :to="loggedIn ? '/konto' : '/logga-in'" class="flex min-h-12 items-center gap-2 text-[0.85rem] font-medium text-lyktan-mute" @click="emit('close')">
               <svg viewBox="0 0 24 24" aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.2" /><path d="M5 20c1.6-3.4 4.3-5 7-5s5.4 1.6 7 5" stroke-linecap="round" /></svg>
               {{ t('nav.myAccount') }}
             </NuxtLink>
