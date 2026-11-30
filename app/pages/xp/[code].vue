@@ -34,7 +34,7 @@ onMounted(async () => {
 
 const MESSAGES = {
   unknown: { title: 'Koden finns inte', text: 'Vi hittar ingen XP för den här QR-koden. Fråga personalen om du tror att det är fel.' },
-  closed: { title: 'Koden gäller inte längre', text: 'Koden går bara att använda under eventet, i högst 3 timmar.' }
+  closed: { title: 'Koden gäller inte längre', text: 'Koden går bara att använda under eventet.' }
 }
 </script>
 

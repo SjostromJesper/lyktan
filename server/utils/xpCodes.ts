@@ -1,5 +1,5 @@
-// QR-koder för XP: personalen skapar dem i Portal 2.0 inför ett event (migration 0061). Koden gäller i
-// 3 timmar och en gång per konto. Tar klienten som argument så att koden kan provas utanför Nuxt.
+// QR-koder för XP: personalen skapar dem i Portal 2.0 inför ett event (migration 0061). Koden gäller till
+// expires_at (väljs när den skapas) och en gång per konto. Tar klienten som argument så att koden kan provas utanför Nuxt.
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 export type XpCodeResult =
