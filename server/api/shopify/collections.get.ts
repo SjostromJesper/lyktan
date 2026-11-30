@@ -21,10 +21,10 @@ export default defineEventHandler(async (event) => {
     }
   `, { language }, { ttl: 600 })
 
-  // Singelkort is a real collection (so the Storefront API can serve it to
-  // /singelkort), but that page is deliberately unlisted while it's still
-  // pre-launch — it must not show up as a category tile here.
-  const collections = (data.collections?.nodes ?? []).filter((c) => c.handle !== 'singelkort')
+  // Real Shopify collections that must not show up as webshop categories:
+  // singelkort has its own section, and förtäring is only sold over the counter.
+  const HIDDEN = new Set(['singelkort', 'fortaring'])
+  const collections = (data.collections?.nodes ?? []).filter((c) => !HIDDEN.has(c.handle))
 
   return { collections }
 })

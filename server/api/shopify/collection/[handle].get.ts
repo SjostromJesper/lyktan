@@ -16,8 +16,9 @@ export default defineEventHandler(async (event) => {
   const reverse = query.reverse === 'true'
   const language = toShopifyLanguage(query.lang)
 
-  // Singles live in their own section (/singelkort), never in the regular shop.
-  if (String(event.context.params?.handle || '') === 'singelkort') {
+  // Singles live in their own section (/singelkort), never in the regular shop,
+  // and förtäring is only sold over the counter.
+  if (['singelkort', 'fortaring'].includes(handle)) {
     throw createError({ statusCode: 404, statusMessage: 'Kollektionen hittades inte' })
   }
 
