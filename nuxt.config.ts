@@ -50,7 +50,7 @@ export default defineNuxtConfig({
       shopifyStoreDomain: rawShopDomain,
       shopifyStorefrontPublicToken: storefrontPublicToken,
       // Meta Pixel-id (inte hemligt). Kan bytas med NUXT_PUBLIC_META_PIXEL_ID. Laddas först efter samtycke.
-      metaPixelId: '29759433230328030'
+      metaPixelId: '1176921928418927'
     }
   },
   app: {
