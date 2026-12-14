@@ -28,8 +28,6 @@
     "submitSearch": "Sök"
   },
   "layout": {
-    "shippingNotice": "Just nu: hämta i butik. Frakt öppnar inom kort.",
-    "dismissShippingNotice": "Stäng meddelande"
   },
   "hours": {
     "weekday": {
@@ -143,7 +141,7 @@
     "backToShop": "Till Butik Lyktan",
     "menuAll": "Alla singlar",
     "menuFindUs": "Hitta hit",
-    "topNotice": "Priser och lager uppdateras löpande · Hämta i butik eller skicka med PostNord",
+    "topNotice": "Priser och lager uppdateras löpande · Hämta i butik eller skicka med DSV",
     "title": "Singelkort",
     "breadcrumbHome": "Hem",
     "intro": "Lösa kort ur eget lager — hämtas i butiken i Järfälla. Skick anges enligt europeisk standard (Nyskick, Utmärkt, Bra, Ok, Dåligt).",
@@ -225,8 +223,7 @@
       "free": "Gratis",
       "shipPickup": "Hämta i butik",
       "shipPickupNote": "Veddestabron 8B, Järfälla",
-      "shipLetter": "PostNord brev",
-      "shipTracked": "PostNord spårbart",
+      "shipDsv": "DSV utlämningsställe",
       "total": "Totalt",
       "inclVat": "inkl. moms",
       "checkout": "Gå till kassan",
@@ -236,8 +233,7 @@
       "added": "Lagd i kundkorgen",
       "viewCart": "Visa kundkorg",
       "cartLabel": "Kundkorg, {count} kort, {total}",
-      "shipLetterNote": "Brev inom Sverige",
-      "shipTrackedNote": "Spårbart paket inom Sverige",
+      "shipDsvNote": "Spårbart paket inom Sverige",
       "shipInCheckout": "Visas i kassan"
     }
   },
@@ -421,8 +417,8 @@
       {
         "heading": "Leverans och hämtning",
         "body": [
-          "Just nu hämtar du din beställning i butiken på Veddestabron 8B. Vi hör av oss när den ligger färdig att hämta, och sparar den i minst fjorton dagar.",
-          "Frakt med PostNord öppnar inom kort. Fraktkostnad och leveranssätt visas alltid innan du slutför köpet."
+          "Du kan hämta din beställning i butiken på Veddestabron 8B. Vi hör av oss när den ligger färdig att hämta, och sparar den i minst fjorton dagar.",
+          "Vi skickar också med DSV till utlämningsställe. Fraktkostnad och leveranssätt visas alltid innan du slutför köpet."
         ]
       },
       {

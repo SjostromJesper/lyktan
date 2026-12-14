@@ -45,15 +45,7 @@ const { data: kortspelData } = await useAsyncData(`home-kortspel-${locale.value}
   $fetch<{ products: any[] }>('/api/shopify/collection/kortspel', { query: { lang: locale.value } }).catch(() => ({ products: [] }))
 )
 
-const cardGameGroups = computed(() => {
-  const groups = new Map<string, any[]>()
-  for (const product of kortspelData.value?.products ?? []) {
-    const label = classifyCardGame(product, t('home.cardGamesTitle'))
-    if (!groups.has(label)) groups.set(label, [])
-    groups.get(label)!.push(product)
-  }
-  return [...groups.entries()].sort((a, b) => b[1].length - a[1].length).slice(0, 4)
-})
+const cardGameGroups = computed(() => groupCardGames(kortspelData.value?.products ?? [], t('home.cardGamesTitle')).slice(0, 4))
 
 const activeCardTab = ref('')
 watch(cardGameGroups, (groups) => {

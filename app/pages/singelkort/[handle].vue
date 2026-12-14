@@ -486,7 +486,7 @@ useSeoMeta({
             <p v-if="!rows.length" class="text-sm" style="color: #9AA3AE">Inga exemplar att visa för det här utförandet.</p>
 
             <div class="flex flex-col gap-1.5 text-[13px] sm:flex-row sm:flex-wrap sm:gap-x-5" style="color: #9AA3AE">
-              <span v-for="point in ['Hämta i butiken samma dag', 'Skickas i toploader med PostNord', 'Skick bedömt enligt Cardmarket']" :key="point" class="flex items-center gap-2">
+              <span v-for="point in ['Hämta i butiken samma dag', 'Skickas i toploader med DSV', 'Skick bedömt enligt Cardmarket']" :key="point" class="flex items-center gap-2">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3FB950" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7" /></svg>{{ point }}
               </span>
             </div>

@@ -28,8 +28,6 @@
     "submitSearch": "Search"
   },
   "layout": {
-    "shippingNotice": "Right now: in-store pickup only. Shipping opens shortly.",
-    "dismissShippingNotice": "Dismiss notice"
   },
   "hours": {
     "weekday": {
@@ -143,7 +141,7 @@
     "backToShop": "To Butik Lyktan",
     "menuAll": "All singles",
     "menuFindUs": "Find us",
-    "topNotice": "Prices and stock update continuously · Pick up in store or ship with PostNord",
+    "topNotice": "Prices and stock update continuously · Pick up in store or ship with DSV",
     "title": "Singles",
     "breadcrumbHome": "Home",
     "intro": "Loose cards from our own stock — pick up in store in Järfälla. Condition follows the European standard (Mint, Excellent, Good, Ok, Poor).",
@@ -225,8 +223,7 @@
       "free": "Free",
       "shipPickup": "Pick up in store",
       "shipPickupNote": "Veddestabron 8B, Järfälla",
-      "shipLetter": "PostNord letter",
-      "shipTracked": "PostNord tracked",
+      "shipDsv": "DSV pickup point",
       "total": "Total",
       "inclVat": "incl. VAT",
       "checkout": "Go to checkout",
@@ -236,8 +233,7 @@
       "added": "Added to cart",
       "viewCart": "View cart",
       "cartLabel": "Cart, {count} cards, {total}",
-      "shipLetterNote": "Letter within Sweden",
-      "shipTrackedNote": "Tracked parcel within Sweden",
+      "shipDsvNote": "Tracked parcel within Sweden",
       "shipInCheckout": "Shown at checkout"
     }
   },
@@ -421,8 +417,8 @@
       {
         "heading": "Delivery and pickup",
         "body": [
-          "For now you collect your order in the shop at Veddestabron 8B. We let you know when it is ready and hold it for at least fourteen days.",
-          "Shipping with PostNord opens shortly. Shipping cost and delivery method are always shown before you complete your purchase."
+          "You can collect your order in the shop at Veddestabron 8B. We let you know when it is ready and hold it for at least fourteen days.",
+          "We also ship with DSV to a pickup point. Shipping cost and delivery method are always shown before you complete your purchase."
         ]
       },
       {

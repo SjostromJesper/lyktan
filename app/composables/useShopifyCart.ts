@@ -4,7 +4,8 @@
 export type CartScope = 'shop' | 'singles'
 
 export const useShopifyCart = (scope: CartScope = 'shop') => {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
+  const { marketing } = useConsent()
   const metaPixel = useMetaPixel()
   const storefront = useStorefront()
   const suffix = scope === 'shop' ? '' : `-${scope}`
@@ -162,8 +163,16 @@ export const useShopifyCart = (scope: CartScope = 'shop') => {
     }
   `
 
+  const checkoutUrlQuery = `#graphql
+    query CheckoutUrl($cartId: ID!, $language: LanguageCode, $visitorConsent: VisitorConsent) @inContext(language: $language, visitorConsent: $visitorConsent) {
+      cart(id: $cartId) {
+        checkoutUrl
+      }
+    }
+  `
+
   const createCheckoutCartMutation = `#graphql
-    mutation CreateCheckoutCart($lines: [CartLineInput!]!, $attributes: [AttributeInput!], $buyerIdentity: CartBuyerIdentityInput) {
+    mutation CreateCheckoutCart($lines: [CartLineInput!]!, $attributes: [AttributeInput!], $buyerIdentity: CartBuyerIdentityInput, $language: LanguageCode, $visitorConsent: VisitorConsent) @inContext(language: $language, visitorConsent: $visitorConsent) {
       cartCreate(input: { lines: $lines, attributes: $attributes, buyerIdentity: $buyerIdentity }) {
         cart {
           id
@@ -452,7 +461,8 @@ export const useShopifyCart = (scope: CartScope = 'shop') => {
           { key: 'member_tier', value: options.tier },
           { key: 'member_months', value: String(options.months) }
         ],
-        buyerIdentity: options.email ? { email: options.email } : undefined
+        buyerIdentity: options.email ? { email: options.email } : undefined,
+        ...checkoutContext(locale.value, marketing.value)
       }
     })
 
@@ -470,6 +480,43 @@ export const useShopifyCart = (scope: CartScope = 'shop') => {
     }
 
     return url as string
+  }
+
+  // Meta Pixel (bara efter samtycke): besökaren går till kassan.
+  const trackInitiateCheckout = () => {
+    const contents = cartItems.value
+      .map((line: any) => ({ id: metaPixel.numericId(line.merchandise?.product?.id), quantity: line.quantity }))
+      .filter((entry: { id: string }) => entry.id)
+    const amount = Number(cart.value?.cost?.subtotalAmount?.amount)
+    metaPixel.track('InitiateCheckout', {
+      content_ids: contents.map((entry: { id: string }) => entry.id),
+      contents,
+      content_type: 'product',
+      num_items: cartQuantity.value,
+      value: Number.isFinite(amount) ? amount : undefined,
+      currency: cart.value?.cost?.subtotalAmount?.currencyCode || 'SEK'
+    }, { eventID: `ic-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}` })
+  }
+
+  // Adressen hämtas på nytt vid klicket, så att språk och cookieval är de som gäller just nu.
+  // Går det inte inom tre sekunder används den adress kundvagnen redan har.
+  let leftAt = 0
+  const goToCheckout = async () => {
+    if (!cart.value?.id || !checkoutUrl.value || Date.now() - leftAt < 3000) return
+    leftAt = Date.now()
+    trackInitiateCheckout()
+
+    let url = checkoutUrl.value
+    try {
+      const response = await Promise.race([
+        storefront.request(checkoutUrlQuery, { variables: { cartId: cart.value.id, ...checkoutContext(locale.value, marketing.value) } }),
+        new Promise<null>((resolve) => setTimeout(() => resolve(null), 3000))
+      ])
+      url = response?.data?.cart?.checkoutUrl || url
+    } catch {
+      // Kassan får aldrig stoppas av det här.
+    }
+    window.location.href = url
   }
 
   const startBookingDepositCheckout = async (options: {
@@ -502,7 +549,8 @@ export const useShopifyCart = (scope: CartScope = 'shop') => {
           { key: 'booking_email', value: options.email },
           { key: 'booking_phone', value: options.phone }
         ],
-        buyerIdentity: options.email ? { email: options.email } : undefined
+        buyerIdentity: options.email ? { email: options.email } : undefined,
+        ...checkoutContext(locale.value, marketing.value)
       }
     })
 
@@ -538,6 +586,7 @@ export const useShopifyCart = (scope: CartScope = 'shop') => {
     addVariantsToCart,
     updateLineQuantity,
     setCartAttributes,
+    goToCheckout,
     startMembershipCheckout,
     startBookingDepositCheckout
   }

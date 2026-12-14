@@ -10,7 +10,8 @@ const {
   cartQuantity,
   checkoutUrl,
   formatMoney,
-  updateLineQuantity
+  updateLineQuantity,
+  goToCheckout
 } = useShopifyCart()
 </script>
 
@@ -101,7 +102,7 @@ const {
           <strong v-else class="font-mono tabular-nums text-[1.05rem] font-medium text-lyktan-ink">{{ formatMoney('0', 'SEK') }}</strong>
         </div>
 
-        <a v-if="checkoutUrl" :href="checkoutUrl" class="primary-cta w-full">
+        <a v-if="checkoutUrl" :href="checkoutUrl" class="primary-cta w-full" @click.exact.prevent="goToCheckout">
           {{ t('cart.checkout') }}
         </a>
       </div>

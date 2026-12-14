@@ -92,19 +92,11 @@ const resetFilters = () => {
 // bygg spel-flikar från riktiga taggar, samma klassificering som på
 // startsidan. Andra kategorier har ingen motsvarande spelbaserad uppdelning
 // i data, så flikraden visas bara när kollektionen faktiskt har fler än ett spel.
-const cardGameGroups = computed(() => {
-  if (handle.value !== 'kortspel') return []
-  const groups = new Map<string, Product[]>()
-  for (const product of products.value) {
-    const label = classifyCardGame(product, t('shop.otherGames'))
-    if (!groups.has(label)) groups.set(label, [])
-    groups.get(label)!.push(product)
-  }
-  return [...groups.entries()].sort((a, b) => b[1].length - a[1].length)
-})
+const cardGameGroups = computed(() => (handle.value === 'kortspel' ? groupCardGames(products.value, t('shop.otherGames')) : []))
 
+// Valt spel ligger kvar när man byter sortering, men nollställs vid byte av kategori eller språk.
 const activeGame = ref<string | null>(null)
-watch(cardGameGroups, () => { activeGame.value = null })
+watch([handle, locale], () => { activeGame.value = null })
 
 const gameFilteredProducts = computed(() => {
   if (!activeGame.value) return products.value

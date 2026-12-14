@@ -9,7 +9,7 @@ const { t } = useI18n()
 const localePath = useLocalePath()
 
 // The singles section has its own Shopify cart, separate from the regular shop's.
-const { cartItems, cartBusy, cartError, cartNotice, checkoutUrl, formatMoney, loadExistingCart, updateLineQuantity, addVariantsToCart, setCartAttributes } = useSinglesCart()
+const { cartItems, cartBusy, cartError, cartNotice, checkoutUrl, formatMoney, loadExistingCart, updateLineQuantity, addVariantsToCart, setCartAttributes, goToCheckout: openCheckout } = useSinglesCart()
 const maybe = useSinglesMaybe()
 
 const tab = ref<'want' | 'maybe'>('want')
@@ -121,14 +121,13 @@ const dropOn = async (zone: 'want' | 'maybe') => {
 }
 
 // --- Summary -------------------------------------------------------------------
-// Pickup in the shop is free; PostNord delivery within Sweden is priced in the
+// Pickup in the shop is free; DSV delivery within Sweden is priced in the
 // checkout, so no price is shown here. The choice is saved on the cart so the
 // order tells staff how the customer wants it delivered.
 const shipping = ref('pickup')
 const SHIPPING_OPTIONS = computed(() => [
   { id: 'pickup', name: t('singles.cart.shipPickup'), note: t('singles.cart.shipPickupNote'), price: t('singles.cart.free') },
-  { id: 'letter', name: t('singles.cart.shipLetter'), note: t('singles.cart.shipLetterNote'), price: t('singles.cart.shipInCheckout') },
-  { id: 'tracked', name: t('singles.cart.shipTracked'), note: t('singles.cart.shipTrackedNote'), price: t('singles.cart.shipInCheckout') }
+  { id: 'dsv', name: t('singles.cart.shipDsv'), note: t('singles.cart.shipDsvNote'), price: t('singles.cart.shipInCheckout') }
 ])
 const shippingPrice = computed(() => SHIPPING_OPTIONS.value.find((o) => o.id === shipping.value)?.price ?? '–')
 
@@ -149,7 +148,7 @@ const conditionSummary = computed(() => {
 const goToCheckout = async () => {
   if (!checkoutUrl.value || wantCount.value < 1) return
   await saveShipping()
-  window.location.href = checkoutUrl.value
+  await openCheckout()
 }
 
 // "Exportera som decklista": a plain "1 Name (SET) 123" text file of the Want list.

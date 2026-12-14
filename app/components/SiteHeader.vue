@@ -11,8 +11,6 @@ const { openStatus } = useStoreHours()
 const { account, loggedIn, loaded: accountLoaded, refresh: refreshAccount } = useAccount()
 onMounted(() => { if (!accountLoaded.value) refreshAccount() })
 
-const shippingBannerDismissed = useState('shipping-banner-dismissed', () => false)
-
 const { data: collectionsData } = await useAsyncData('butik-collections', () =>
   $fetch<{ collections: Collection[] }>('/api/shopify/collections', { query: { lang: locale.value } })
 )
@@ -81,25 +79,13 @@ watch(() => route.fullPath, () => {
 
 <template>
   <header class="sticky top-0 z-40">
-    <!-- Topprad: adress, öppet-status, fraktnotis -->
+    <!-- Topprad: adress och öppet-status -->
     <div class="bg-navy text-white">
       <div class="page-shell flex min-h-9 items-center justify-center gap-4 px-4 text-[0.76rem] font-semibold uppercase tracking-[0.04em] sm:justify-between sm:px-6">
         <span class="hidden text-white/65 sm:inline">{{ t('nav.address') }}</span>
         <span class="inline-flex items-center gap-2 normal-case tracking-normal">
           <span class="inline-block h-2 w-2 rounded-full" :class="openStatus.isOpen ? 'bg-lyktan-brand' : 'bg-white/40'" />
           {{ openStatus.text }}
-        </span>
-        <span v-if="!shippingBannerDismissed" class="hidden items-center gap-2 normal-case tracking-normal text-white/80 sm:inline-flex">
-          <span class="hidden h-1 w-1 rounded-full bg-lyktan-brand sm:inline-block" />
-          <span>{{ t('layout.shippingNotice') }}</span>
-          <button
-            type="button"
-            :aria-label="t('layout.dismissShippingNotice')"
-            class="inline-grid h-6 w-6 place-items-center rounded-full text-sm text-white/70 transition hover:bg-white/10 hover:text-white"
-            @click="shippingBannerDismissed = true"
-          >
-            ×
-          </button>
         </span>
       </div>
     </div>
