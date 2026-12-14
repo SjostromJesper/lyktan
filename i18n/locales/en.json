@@ -391,7 +391,7 @@
     "seoDescription": "Terms of purchase for Butik Lyktan – company details, payment, delivery, right of withdrawal and complaints.",
     "title": "Terms of purchase",
     "intro": "These terms apply to purchases in our web shop. Buying in the shop at Veddestabron 8B is covered by ordinary Swedish consumer law.",
-    "updated": "Last updated: September 2026",
+    "updated": "Last updated: December 2026",
     "sections": [
       {
         "heading": "Company details",
@@ -446,6 +446,7 @@
         "heading": "Personal data",
         "body": [
           "We process your data to handle your order, your event participation and our bookkeeping. We never sell it on.",
+          "If you accept marketing cookies we share data with Meta (Facebook and Instagram) to measure our ads: what you view and buy, and when you buy also your name, email, phone number and address.",
           "To find out what data we hold about you, or to have it deleted, email hej{'@'}butiklyktan.se."
         ]
       }
@@ -453,7 +454,7 @@
   },
   "consent": {
     "title": "Cookies and marketing",
-    "text": "We would like to use the Meta Pixel (Facebook and Instagram) to see how our marketing performs. This sets cookies and lets Meta know you visited the site. It is your choice, and the site works the same either way.",
+    "text": "We would like to use the Meta Pixel (Facebook and Instagram) to see how our marketing performs. This sets cookies and lets Meta know you visited the site and what you buy. It is your choice, and the site works the same either way.",
     "more": "Read more",
     "accept": "Accept",
     "decline": "Decline",

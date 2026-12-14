@@ -3,10 +3,10 @@
 export const useMetaPixel = () => {
   const { marketing } = useConsent()
 
-  const track = (event: string, params?: Record<string, unknown>, options?: { eventID: string }) => {
+  const track = (event: string, params?: Record<string, unknown>) => {
     if (import.meta.server || marketing.value !== 'granted') return
     try {
-      ;(window as any).fbq?.('track', event, params, options)
+      ;(window as any).fbq?.('track', event, params)
     } catch {
       // Spårning får aldrig synas för besökaren.
     }

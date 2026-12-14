@@ -391,7 +391,7 @@
     "seoDescription": "Köpvillkor för Butik Lyktan – företagsuppgifter, betalning, leverans, ångerrätt och reklamation.",
     "title": "Köpvillkor",
     "intro": "Villkoren gäller för köp i vår webbshop. Handlar du i butiken på Veddestabron 8B gäller vanlig konsumenträtt.",
-    "updated": "Senast uppdaterad: september 2026",
+    "updated": "Senast uppdaterad: december 2026",
     "sections": [
       {
         "heading": "Företagsuppgifter",
@@ -446,6 +446,7 @@
         "heading": "Personuppgifter",
         "body": [
           "Vi behandlar dina uppgifter för att kunna hantera din beställning, ditt eventdeltagande och vår bokföring. Vi säljer dem aldrig vidare.",
+          "Godkänner du marknadsföringscookies delar vi uppgifter med Meta (Facebook och Instagram) för att mäta våra annonser: vad du tittar på och köper, och vid köp även namn, e-post, telefonnummer och adress.",
           "Skapar du ett konto sparar vi namn, e-postadress, mobilnummer, födelseår, den XP du samlar och när du checkar in på ett bokat bord. Du kan när som helst avsluta kontot på kontosidan, och då raderas dina uppgifter och din XP.",
           "Vill du veta vilka uppgifter vi har om dig, eller vill du att vi raderar dem, mejla hej{'@'}butiklyktan.se."
         ]
@@ -454,7 +455,7 @@
   },
   "consent": {
     "title": "Cookies och marknadsföring",
-    "text": "Vi vill använda Meta Pixel (Facebook och Instagram) för att se hur vår marknadsföring fungerar. Då sätts cookies och Meta får veta att du besökt sajten. Du väljer själv, och sajten fungerar likadant oavsett.",
+    "text": "Vi vill använda Meta Pixel (Facebook och Instagram) för att se hur vår marknadsföring fungerar. Då sätts cookies och Meta får veta att du besökt sajten och vad du köper. Du väljer själv, och sajten fungerar likadant oavsett.",
     "more": "Läs mer",
     "accept": "Godkänn",
     "decline": "Neka",

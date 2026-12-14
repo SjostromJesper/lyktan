@@ -482,29 +482,12 @@ export const useShopifyCart = (scope: CartScope = 'shop') => {
     return url as string
   }
 
-  // Meta Pixel (bara efter samtycke): besökaren går till kassan.
-  const trackInitiateCheckout = () => {
-    const contents = cartItems.value
-      .map((line: any) => ({ id: metaPixel.numericId(line.merchandise?.product?.id), quantity: line.quantity }))
-      .filter((entry: { id: string }) => entry.id)
-    const amount = Number(cart.value?.cost?.subtotalAmount?.amount)
-    metaPixel.track('InitiateCheckout', {
-      content_ids: contents.map((entry: { id: string }) => entry.id),
-      contents,
-      content_type: 'product',
-      num_items: cartQuantity.value,
-      value: Number.isFinite(amount) ? amount : undefined,
-      currency: cart.value?.cost?.subtotalAmount?.currencyCode || 'SEK'
-    }, { eventID: `ic-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}` })
-  }
-
   // Adressen hämtas på nytt vid klicket, så att språk och cookieval är de som gäller just nu.
   // Går det inte inom tre sekunder används den adress kundvagnen redan har.
   let leftAt = 0
   const goToCheckout = async () => {
     if (!cart.value?.id || !checkoutUrl.value || Date.now() - leftAt < 3000) return
     leftAt = Date.now()
-    trackInitiateCheckout()
 
     let url = checkoutUrl.value
     try {
